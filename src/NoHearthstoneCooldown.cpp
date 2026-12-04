@@ -6,6 +6,7 @@
 #include "Player.h"
 #include "Config.h"
 #include "Chat.h"
+#include "SpellHistory.h"
 
 // Add player scripts
 class NoHearthstoneCooldown : public PlayerScript, public WorldScript
@@ -42,8 +43,8 @@ private:
             if (player->FindCurrentSpellBySpellId(m_nSpellIDHearthstone))
             {
                 // we remove the cooldown from the list of the player current cooldowns
-                player->RemoveSpellCooldown(m_nSpellIDHearthstone, true);
-                player->RemoveSpellCooldown(m_nSpellIDNoPlaceLikeHome, true);
+                player->GetSpellHistory()->ResetCooldown(m_nSpellIDHearthstone);
+                player->GetSpellHistory()->ResetCooldown(m_nSpellIDNoPlaceLikeHome);
                 // then we clear the cooldown and send an update to the player client 
                 player->SendClearCooldown(m_nSpellIDHearthstone, player);
                 player->SendClearCooldown(m_nSpellIDNoPlaceLikeHome, player);
