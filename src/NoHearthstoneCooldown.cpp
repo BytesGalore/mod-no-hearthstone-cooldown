@@ -7,6 +7,8 @@
 #include "Config.h"
 #include "Chat.h"
 #include "SpellHistory.h"
+#include <algorithm>
+#include <array>
 
 // Add player scripts
 class NoHearthstoneCooldown : public PlayerScript, public WorldScript
@@ -39,24 +41,29 @@ private:
     {
         if (m_bNHCModuleEnabled)
         {
-            // only clear the cooldown if the player actually casted the Hearthstone spell
-            if (player->FindCurrentSpellBySpellId(m_nSpellIDHearthstone))
+            // only clear the cooldowns if the player actually casted one of the hearthstone spells
+            bool castingHearthstone = std::any_of(m_nHearthstoneSpellIDs.begin(), m_nHearthstoneSpellIDs.end(),
+                [player](uint32 spellId) { return player->FindCurrentSpellBySpellId(spellId) != nullptr; });
+            if (castingHearthstone)
             {
-                // we remove the cooldown from the list of the player current cooldowns
-                player->GetSpellHistory()->ResetCooldown(m_nSpellIDHearthstone);
-                player->GetSpellHistory()->ResetCooldown(m_nSpellIDNoPlaceLikeHome);
-                // then we clear the cooldown and send an update to the player client 
-                player->SendClearCooldown(m_nSpellIDHearthstone, player);
-                player->SendClearCooldown(m_nSpellIDNoPlaceLikeHome, player);
+                for (uint32 spellId : m_nHearthstoneSpellIDs)
+                {
+                    // we remove the cooldown from the list of the player current cooldowns
+                    player->GetSpellHistory()->ResetCooldown(spellId);
+                    // then we clear the cooldown and send an update to the player client
+                    player->SendClearCooldown(spellId, player);
+                }
             }
         }
     }
 
     bool m_bNHCModuleEnabled = false;
-    // https://www.wowhead.com/spell=8690/hearthstone
-    const uint32 m_nSpellIDHearthstone = 8690;
-    // https://tbc.wowhead.com/spell=39937/theres-no-place-like-home
-    const uint32 m_nSpellIDNoPlaceLikeHome = 39937;
+    // Hearthstone and the items that share its cooldown or teleport home
+    static constexpr std::array<uint32, 3> m_nHearthstoneSpellIDs = {
+        8690,  // https://www.wowhead.com/wotlk/spell=8690/hearthstone
+        75136, // https://www.wowhead.com/wotlk/spell=75136/ethereal-portal (same cooldown category as the Hearthstone)
+        39937, // https://www.wowhead.com/wotlk/spell=39937/theres-no-place-like-home
+    };
 };
 
 // Add all scripts in one
