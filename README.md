@@ -26,6 +26,7 @@
 A module that simply skips the cooldown of the Hearthstone
 #### Features:
 - It resets the Hearthstone cooldown immediately
+- The same for the Ethereal Portal, which shares the Hearthstone's cooldown, and There's No Place Like Home (Ruby Slippers)
 
 ### This module currently requires:
 - AzerothCore v4.0.0+
