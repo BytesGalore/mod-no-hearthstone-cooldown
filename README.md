@@ -6,6 +6,7 @@
 
 - Name: No Hearthstone cooldown
 - Author: BytesGalore
+- Contributors: archer-gh, kimpenhaus
 - Module:
   + Repository: https://github.com/BytesGalore/mod-no-hearthstone-cooldown
   + Download: https://github.com/BytesGalore/mod-no-hearthstone-cooldown/archive/refs/heads/main.zip
@@ -13,7 +14,7 @@
 
 # Module integration
 
-- **AzerothCore hash/commit compliance:** [5af98783](https://github.com/azerothcore/azerothcore-wotlk/commit/5af98783c9f61f059914b3304bb26785502a6924)
+- **AzerothCore hash/commit compliance:** [4a0701f4](https://github.com/azerothcore/azerothcore-wotlk/commit/4a0701f43bfd083ada467f1ed5c8b1b598db68d4)
 - Includes configuration (.conf)?: Yes, copied by CMake
 - Includes SQL patches?: No
 - Core hooks used:
@@ -41,4 +42,6 @@ A module that simply skips the cooldown of the Hearthstone
 
 ## Credits
 * [BytesGalore](https://github.com/BytesGalore) (author of the module)
+* [archer-gh](https://github.com/archer-gh) (contributor)
+* [kimpenhaus](https://github.com/kimpenhaus) (contributor)
 * AzerothCore: [repository](https://github.com/azerothcore) - [website](http://azerothcore.org/) - [discord chat community](https://discord.gg/PaqQRkd)
